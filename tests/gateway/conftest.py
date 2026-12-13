@@ -186,7 +186,9 @@ def _ensure_discord_mock() -> None:
     this function (it short-circuits when already present) rather than
     maintaining their own mock setup.
     """
-    if "discord" in sys.modules and hasattr(sys.modules["discord"], "__file__"):
+    existing = sys.modules.get("discord")
+    # MagicMock auto-creates ``__file__``; only a real str path is the library.
+    if existing is not None and isinstance(getattr(existing, "__file__", None), str):
         return  # Real library is installed — nothing to mock
 
     from types import SimpleNamespace

@@ -30,13 +30,14 @@ def _ensure_discord_mock():
     ``_build_allowed_mentions()``'s return value to have real attribute
     access regardless of which file loaded first.
     """
-    if "discord" in sys.modules and hasattr(sys.modules["discord"], "__file__"):
-        sys.modules["discord"].AllowedMentions = _FakeAllowedMentions
+    existing = sys.modules.get("discord")
+    # MagicMock auto-creates ``__file__``; only a real str path is the library.
+    if existing is not None and isinstance(getattr(existing, "__file__", None), str):
+        existing.AllowedMentions = _FakeAllowedMentions
         return
 
-    if sys.modules.get("discord") is None:
+    if existing is None:
         discord_mod = MagicMock()
-        discord_mod.Intents.default.return_value = MagicMock()
         discord_mod.Client = MagicMock
         discord_mod.File = MagicMock
         discord_mod.DMChannel = type("DMChannel", (), {})
@@ -64,6 +65,7 @@ def _ensure_discord_mock():
         sys.modules.setdefault("discord.ext.commands", commands_mod)
 
     sys.modules["discord"].AllowedMentions = _FakeAllowedMentions
+    sys.modules["discord"].Intents.default.return_value = MagicMock()
 
 
 _ensure_discord_mock()

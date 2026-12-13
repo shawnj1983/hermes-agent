@@ -52,6 +52,13 @@ def _make_agent(monkeypatch):
             self._tool_worker_threads: set = set()
             self._tool_worker_threads_lock = threading.Lock()
             self._active_children_lock = threading.Lock()
+            # Production concurrent dispatch reads ``_tool_guardrails``.
+            self._tool_guardrails = MagicMock()
+            self._tool_guardrails.before_call.return_value = MagicMock(
+                allows_execution=True
+            )
+            self._flush_messages_to_session_db = lambda *a, **kw: None
+            self._append_guardrail_observation = lambda name, result, *a, **kw: result
 
         def _touch_activity(self, desc):
             self._last_activity = time.time()

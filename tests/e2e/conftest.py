@@ -58,7 +58,9 @@ def _ensure_telegram_mock():
 # Ensure discord module is available (mock it if not installed)
 def _ensure_discord_mock():
     """Install mock discord modules so DiscordAdapter can be imported."""
-    if "discord" in sys.modules and hasattr(sys.modules["discord"], "__file__"):
+    existing = sys.modules.get("discord")
+    # MagicMock auto-creates ``__file__``; only a real str path is the library.
+    if existing is not None and isinstance(getattr(existing, "__file__", None), str):
         return # Real library installed
 
     discord_mod = MagicMock()
