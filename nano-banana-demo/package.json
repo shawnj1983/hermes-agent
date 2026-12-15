@@ -1,0 +1,22 @@
+{
+  "name": "nano-banana-restyle",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 43123",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 43123"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.8.0"
+  }
+}
